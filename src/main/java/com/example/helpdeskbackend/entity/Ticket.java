@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 public class Ticket {
 
     @Id
-    private Long ticketId;
+    private String ticketId;
 
     private String summary;
 

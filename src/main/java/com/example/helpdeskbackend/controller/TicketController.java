@@ -1,9 +1,7 @@
 package com.example.helpdeskbackend.controller;
 
 
-
-
-
+import com.example.helpdeskbackend.dto.UpdateTicketRequest;
 import com.example.helpdeskbackend.entity.Ticket;
 import com.example.helpdeskbackend.entity.Status;
 import com.example.helpdeskbackend.entity.Priority;
@@ -31,7 +29,7 @@ public class TicketController {
     private final TicketService ticketService;
 
     // 1. Create Ticket
-    @PostMapping
+    @PostMapping("/generate-ticket")
     public ResponseEntity<ApiResponse<Ticket>> createTicket(
             @RequestBody Ticket ticket) {
 
@@ -49,7 +47,7 @@ public class TicketController {
     // 2. Get Ticket By ID
     @GetMapping("/{ticketId}")
     public ResponseEntity<ApiResponse<Ticket>> getTicketById(
-            @PathVariable Long ticketId) {
+            @PathVariable String ticketId) {
 
         Ticket ticket = ticketService.getTicketById(ticketId);
 
@@ -65,12 +63,13 @@ public class TicketController {
     // 3. Update Ticket
     @PutMapping("/{ticketId}")
     public ResponseEntity<ApiResponse<Ticket>> updateTicket(
-            @PathVariable Long ticketId,
-            @RequestBody Ticket ticket) {
+            @PathVariable String ticketId,
+            @RequestBody UpdateTicketRequest request) {
 
-        ticket.setTicketId(ticketId);
-
-        Ticket updated = ticketService.updateTicket(ticket);
+        Ticket updated = ticketService.updateTicket(
+                ticketId,
+                request
+        );
 
         return ResponseEntity.ok(
                 ApiResponse.success(
@@ -84,7 +83,7 @@ public class TicketController {
     // 4. Delete Ticket
     @DeleteMapping("/{ticketId}")
     public ResponseEntity<ApiResponse<Void>> deleteTicket(
-            @PathVariable Long ticketId) {
+            @PathVariable String ticketId) {
 
         ticketService.deleteTicket(ticketId);
 
@@ -98,7 +97,7 @@ public class TicketController {
     }
 
     // 5. Get All Tickets With Pagination
-    @GetMapping
+    @GetMapping("/all/tickets")
     public ResponseEntity<ApiResponse<Page<Ticket>>> getAllTickets(
             Pageable pageable) {
 

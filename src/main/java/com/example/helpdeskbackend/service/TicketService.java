@@ -1,5 +1,6 @@
 package com.example.helpdeskbackend.service;
 
+import com.example.helpdeskbackend.dto.UpdateTicketRequest;
 import com.example.helpdeskbackend.entity.Status;
 import com.example.helpdeskbackend.entity.Ticket;
 import com.example.helpdeskbackend.entity.Priority;
@@ -16,11 +17,11 @@ public interface TicketService {
 //  CRUD
     Ticket createTicket(Ticket ticket);
 
-    Ticket getTicketById(Long ticketId);
+    Ticket getTicketById(String ticketId);
 
-    Ticket updateTicket(Ticket ticket);
+    Ticket updateTicket(String ticketId, UpdateTicketRequest request);
 
-    void deleteTicket(Long ticketId);
+    void deleteTicket(String ticketId);
 
 
     // Search tickets

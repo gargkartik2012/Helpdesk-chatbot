@@ -1,6 +1,7 @@
 
 package com.example.helpdeskbackend.service;
 
+import com.example.helpdeskbackend.dto.UpdateTicketRequest;
 import com.example.helpdeskbackend.entity.Ticket;
 import com.example.helpdeskbackend.entity.Priority;
 import com.example.helpdeskbackend.entity.Status;
@@ -32,7 +33,7 @@ public class TicketServiceImpl implements TicketService {
 
     // Get ticket by ID
     @Override
-    public Ticket getTicketById(Long ticketId) {
+    public Ticket getTicketById(String ticketId) {
 
         return ticketRepository.findById(ticketId)
                 .orElseThrow(() ->
@@ -44,20 +45,37 @@ public class TicketServiceImpl implements TicketService {
 
     // Update ticket
     @Override
-    public Ticket updateTicket(Ticket ticket) {
+    public Ticket updateTicket(
+            String ticketId,
+            UpdateTicketRequest request) {
 
-        if (ticket.getTicketId() == null ||
-                !ticketRepository.existsById(ticket.getTicketId())) {
+        Ticket existingTicket = ticketRepository.findById(ticketId)
+                .orElseThrow(() ->
+                        new RuntimeException("Ticket does not exist"));
 
-            throw new RuntimeException("Ticket does not exist");
+        if (request.getSummary() != null) {
+            existingTicket.setSummary(request.getSummary());
         }
 
-        return ticketRepository.save(ticket);
+
+        if (request.getStatus() != null) {
+            existingTicket.setStatus(request.getStatus());
+        }
+
+        if (request.getPriority() != null) {
+            existingTicket.setPriority(request.getPriority());
+        }
+
+        if (request.getUsername() != null) {
+            existingTicket.setUsername(request.getUsername());
+        }
+
+        return ticketRepository.save(existingTicket);
     }
 
     // Delete ticket
     @Override
-    public void deleteTicket(Long ticketId) {
+    public void deleteTicket(String ticketId) {
 
         if (!ticketRepository.existsById(ticketId)) {
             throw new ResourceNotFoundException(

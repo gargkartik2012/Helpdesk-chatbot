@@ -1,0 +1,6 @@
+### GET request to example server
+POST localhost:2021/api/ai
+
+{
+
+###

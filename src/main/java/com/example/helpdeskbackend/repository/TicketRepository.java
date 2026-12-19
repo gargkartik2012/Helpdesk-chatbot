@@ -18,10 +18,10 @@ import java.util.Optional;
 
 @Repository
 public interface TicketRepository
-        extends MongoRepository<Ticket, Long> {
+        extends MongoRepository<Ticket, String> {
 
     // Find ticket by ID
-    Optional<Ticket> findByTicketId(Long ticketId);
+    Optional<Ticket> findByTicketId(String ticketId);
 
     // Find all tickets created by a user
     List<Ticket> findByUsername(String username);
@@ -58,7 +58,7 @@ public interface TicketRepository
     );
 
     // Check ticket existence
-    boolean existsByTicketId(Long ticketId);
+    boolean existsByTicketId(String ticketId);
 
     // Count tickets
     long countByUsername(String username);
@@ -68,7 +68,7 @@ public interface TicketRepository
     long countByPriority(Priority priority);
 
     // Delete ticket
-    void deleteByTicketId(Long ticketId);
+    void deleteByTicketId(String ticketId);
 
     // Search by summary and status
     Page<Ticket> findBySummaryContainingIgnoreCaseAndStatus(
